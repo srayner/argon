@@ -15,7 +15,7 @@ e.g.
     }
 ```
 
-The tailwind utility classes are defined in the tailwind.config.ts file. These should use the format hsl(var(--varName)).
+The tailwind utility classes are defined in the `@theme inline` block in app/globals.css. These should use the format hsl(var(--varName)).
 e.g.
 
 ```

@@ -51,13 +51,13 @@ const Menu: React.FC<InputProps> = ({ onSelect }) => {
               key={item.url}
               className={`text-base my-5 mx-5 list-none select-none border-l-4 ${
                 item.url === currentPage
-                  ? "bg-gradient-to-r from-white/10 to-white/5 border-blue-500"
+                  ? "bg-linear-to-r from-white/10 to-white/5 border-blue-500"
                   : "border-transparent"
               }`}
             >
               <Link
                 href={item.url}
-                className="text-white text-opacity-60 no-underline block py-2 px-4 hover:text-white"
+                className="text-white/60 no-underline block py-2 px-4 hover:text-white"
                 data-e2e={item.e2e}
                 onClick={onSelect}
               >
