@@ -51,7 +51,7 @@ const ImageGalleryModal: React.FC<ImageGalleryModalProps> = ({
               className="w-full h-32 object-cover rounded-lg cursor-pointer"
               onClick={() => onSelectImage(image)}
             />
-            <div className="absolute inset-0 bg-black bg-opacity-50 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none">
+            <div className="absolute inset-0 bg-black/50 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none">
               <span className="text-white font-bold">{image.name}</span>
             </div>
           </div>

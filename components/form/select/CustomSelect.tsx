@@ -150,7 +150,7 @@ const CustomSelect: React.FC<CustomSelectProps> = ({
         {isOpen ? (
           <input
             type="text"
-            className="flex-grow border-none focus:outline-none"
+            className="grow border-none focus:outline-hidden"
             value={search}
             placeholder="Search..."
             autoFocus
@@ -161,7 +161,7 @@ const CustomSelect: React.FC<CustomSelectProps> = ({
             onClick={(e) => e.stopPropagation()}
           />
         ) : (
-          <span className="flex-grow">
+          <span className="grow">
             {selected?.name || "Select an option"}
           </span>
         )}

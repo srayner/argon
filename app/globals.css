@@ -1,6 +1,50 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-primaryColor: var(--primary-color);
+  --color-backgroundColor: var(--background-color);
+  --color-seperatorColor: var(--seperator-color);
+  --color-label: #333333;
+  --color-inputBorder: #d1d5db;
+  --color-inputText: #111827;
+  --color-focusRing: #2563eb;
+  --color-neutral: hsl(var(--neutral));
+
+  --color-sideMenu: #112;
+  --color-sideMenuText: hsl(195, 100%, 85%);
+  --color-currentMenu: rgba(0, 0, 0, 0.2);
+  --color-hoverMenu: rgba(0, 0, 0, 0.1);
+
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+  --color-destructive: hsl(var(--destructive));
+  --color-destructive-foreground: hsl(var(--destructive-foreground));
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+  --color-popover: hsl(var(--popover));
+  --color-popover-foreground: hsl(var(--popover-foreground));
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+
+  --radius-lg: var(--radius);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-sm: calc(var(--radius) - 4px);
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif,
+    "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+}
 
 html,
 body,
@@ -73,6 +117,14 @@ body,
   body {
     @apply bg-background text-foreground;
   }
+  input::placeholder,
+  textarea::placeholder {
+    color: var(--color-gray-400);
+  }
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
 }
 
 :root {
@@ -83,34 +135,36 @@ body,
   --primary-highlight: #26bcf7;
 }
 
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
+@layer base {
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
 
-h1 {
-  font-size: 24px;
-  color: var(--text-color);
-}
+  h1 {
+    font-size: 24px;
+    color: var(--text-color);
+  }
 
-h2 {
-  font-size: 18px;
-  font-weight: bold;
-  color: var(--text-color);
-}
+  h2 {
+    font-size: 18px;
+    font-weight: bold;
+    color: var(--text-color);
+  }
 
-p {
-  font-size: 14px;
-}
+  p {
+    font-size: 14px;
+  }
 
-a {
-  text-decoration: none;
-  color: var(--primary-color);
-}
+  a {
+    text-decoration: none;
+    color: var(--primary-color);
+  }
 
-a:hover {
-  color: var(--primary-highlight);
+  a:hover {
+    color: var(--primary-highlight);
+  }
 }
 
 /* Override ag-Grid font */

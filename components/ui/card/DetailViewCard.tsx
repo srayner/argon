@@ -18,7 +18,7 @@ export const DetailViewCard: React.FC<Props> = ({
     <div className="w-full bg-white shadow-md rounded-lg">
       <CardHeader title="Details" actions={[]} />
       <CardBody>
-        <div className="grid grid-cols-[300px,1fr]">
+        <div className="grid grid-cols-[300px_1fr]">
           <div className="border-r border-r-[var(--seperator-color)] pr-4 min-h-[240px]">
             <EditableImage image={image} onImageChange={onImageChange} />
           </div>
@@ -36,7 +36,7 @@ interface FieldRowProps {
 
 export const FieldRow: React.FC<FieldRowProps> = ({ name, children }) => {
   return (
-    <div className="grid grid-cols-[250px,1fr] border-b last:border-b-0 pb-4 last:pb-0 ml-4 mb-4 last:mb-0 text-sm">
+    <div className="grid grid-cols-[250px_1fr] border-b last:border-b-0 pb-4 last:pb-0 ml-4 mb-4 last:mb-0 text-sm">
       <div className="font-bold">{name}</div>
       <div>{children}</div>
     </div>

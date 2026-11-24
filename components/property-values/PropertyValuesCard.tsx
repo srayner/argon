@@ -46,7 +46,7 @@ const PropertyValuesCard: React.FC<PropertyValuesCardProps> = ({
               {/* Category Value (Right Column) */}
               <dd className="text-left flex items-center space-x-4">
                 {/* Category Value */}
-                <span className="flex-grow">
+                <span className="grow">
                   {formatPropertyValue(propertyValue)}
                 </span>
 

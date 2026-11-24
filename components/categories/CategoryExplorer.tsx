@@ -23,7 +23,7 @@ const CategoryExplorer: React.FC<CategoryExplorerProps> = ({
       <ul className="grid grid-cols-2 gap-6">
         {categories.map((category) => (
           <li key={category.id} className="bg-white shadow-lg rounded-md">
-            <div className="bg-gradient-to-br from-slate-700 to-slate-600 text-white rounded-t-md py-4 px-3">
+            <div className="bg-linear-to-br from-slate-700 to-slate-600 text-white rounded-t-md py-4 px-3">
               <Link
                 href="#"
                 onClick={(e) => handleCategoryClick(e, category.id)}

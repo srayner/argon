@@ -8,7 +8,7 @@ export default function DashboardLayout({ children }) {
   const [isSidebarOpen, setSidebarOpen] = useState(false);
 
   return (
-    <div className="text-base h-screen flex bg-backgroundColor">
+    <div className="text-base/6 h-screen flex bg-backgroundColor">
       {/* Overlay */}
       <div
         className={`fixed inset-0 bg-black/50 z-[9999] md:hidden transition-opacity duration-300 ease-in-out ${
