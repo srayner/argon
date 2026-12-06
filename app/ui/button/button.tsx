@@ -1,6 +1,15 @@
-import PropTypes from "prop-types";
 import Link from "next/link";
 import styles from "./button.module.css";
+
+type ButtonProps = {
+  size?: "small" | "medium" | "large";
+  color?: "primary" | "secondary" | "danger";
+  type?: "button" | "submit" | "reset";
+  children: React.ReactNode;
+  onClick?: () => void;
+  href?: string;
+  disabled?: boolean;
+};
 
 const Button = ({
   size = "medium",
@@ -10,8 +19,8 @@ const Button = ({
   onClick = () => {},
   href,
   disabled = false,
-}) => {
-  const getSizeClass = (size) => {
+}: ButtonProps) => {
+  const getSizeClass = (size: ButtonProps["size"]) => {
     switch (size) {
       case "small":
         return styles.btnSmall;
@@ -24,7 +33,7 @@ const Button = ({
     }
   };
 
-  const getColorClass = (color) => {
+  const getColorClass = (color: ButtonProps["color"]) => {
     switch (color) {
       case "primary":
         return styles.btnPrimary;
@@ -55,15 +64,6 @@ const Button = ({
       {children}
     </button>
   );
-};
-
-Button.propTypes = {
-  size: PropTypes.oneOf(["small", "medium", "large"]),
-  color: PropTypes.oneOf(["primary", "secondary", "danger"]),
-  type: PropTypes.oneOf(["button", "submit", "reset"]),
-  children: PropTypes.node.isRequired,
-  onClick: PropTypes.func,
-  href: PropTypes.string,
 };
 
 export default Button;
