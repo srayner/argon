@@ -17,8 +17,3 @@ Run these in order on the committed code. All must pass.
    resets the database; that is expected. Every test must pass, with none failed or skipped.
 5. `docker build -t argon:premerge .`, the real production path. When it passes, remove
    the image with `docker rmi argon:premerge` so nothing is left behind.
-
-## For the deploy
-
-- If the branch added anything under `prisma/migrations/`, say that the deploy must run
-  `npx prisma migrate deploy`.
