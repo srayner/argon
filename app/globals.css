@@ -182,3 +182,7 @@ body,
   border: none;
   border-radius: 0;
 }
+
+.compactGrid .ag-theme-quartz {
+  --ag-cell-horizontal-padding: 8px;
+}

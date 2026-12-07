@@ -14,7 +14,9 @@ export async function GET(request: NextRequest, props: { params: Promise<{ id: s
       include: {
         ...buildChildrenInclude(depth),
         parent: true,
-        properties: true,
+        properties: {
+          orderBy: [{ position: "asc" }, { createdAt: "asc" }, { id: "asc" }],
+        },
         image: true,
       },
     });

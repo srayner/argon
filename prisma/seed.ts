@@ -231,10 +231,11 @@ async function seedCategories(
 
     // Create properties for the category
     if (category.properties && category.properties.length > 0) {
-      for (const prop of category.properties) {
+      for (const [position, prop] of category.properties.entries()) {
         await prisma.property.create({
           data: {
             name: prop.name,
+            position,
             type: prop.type, // Using PropertyType enum
             units: prop.units || undefined,
             unitPosition: prop.unitPosition || undefined,

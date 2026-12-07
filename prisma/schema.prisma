@@ -151,12 +151,16 @@ model Property {
   type               PropertyType
   units              String?
   unitPosition       UnitPosition   @default(SUFFIX)
+  position           Int            @default(0)
+  showInCatalogue    Boolean        @default(true)
   categoryId         String
   category           Category       @relation(fields: [categoryId], references: [id])
   propertyValues     PropertyValue[]
 
   createdAt          DateTime       @default(now())
   updatedAt          DateTime?      @updatedAt
+
+  @@index([categoryId, position])
 }
 
 model PropertyValue {

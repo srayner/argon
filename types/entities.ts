@@ -62,6 +62,8 @@ export interface Property {
   type: PropertyType;
   units: string | null;
   unitPosition: UnitPosition;
+  position: number;
+  showInCatalogue: boolean;
   categoryId: string;
   createdAt: string;
   updatedAt: string;

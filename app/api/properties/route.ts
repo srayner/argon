@@ -28,6 +28,7 @@ export async function GET(request: NextRequest) {
       skip: (page - 1) * pageSize,
       take: pageSize,
       where: searchObject,
+      orderBy: [{ position: "asc" }, { createdAt: "asc" }, { id: "asc" }],
       include: {
         propertyValues: {
           select: {
@@ -88,7 +89,14 @@ export async function GET(request: NextRequest) {
 export async function POST(request: NextRequest) {
   try {
     const data = await request.json();
-    const createdProperty = await prisma.property.create({ data: data });
+    const last = await prisma.property.aggregate({
+      where: { categoryId: data.categoryId },
+      _max: { position: true },
+    });
+    const position = last._max.position === null ? 0 : last._max.position + 1;
+    const createdProperty = await prisma.property.create({
+      data: { ...data, position, showInCatalogue: true },
+    });
 
     return NextResponse.json(createdProperty, { status: 201 });
   } catch (error) {

@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useMemo } from "react";
 import SimpleDataGrid from "../ui/datagrid/SimpleDataGrid";
 import Link from "next/link";
 import { ICellRendererParams } from "ag-grid-community";
@@ -13,7 +13,7 @@ interface ChildCategoriesListProps {
 const ChildCategoriesList: React.FC<ChildCategoriesListProps> = ({
   categories,
 }) => {
-  const columnDefs = [
+  const columnDefs = useMemo(() => [
     {
       headerName: "Name",
       field: "name",
@@ -27,7 +27,7 @@ const ChildCategoriesList: React.FC<ChildCategoriesListProps> = ({
         );
       },
     },
-  ];
+  ], []);
 
   return (
     <div className="w-full bg-white shadow-md rounded-lg" data-e2e="child-categories-grid">

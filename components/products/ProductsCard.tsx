@@ -46,6 +46,7 @@ const ProductsCard: React.FC<LocationsCardProps> = ({
         },
       },
       width: 100,
+      flex: 0,
       menuTabs: [],
       sortable: false,
     },
