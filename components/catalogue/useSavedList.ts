@@ -13,16 +13,18 @@ export default function useSavedList<T>(
   const saveLatest = async () => {
     saving.current = true;
     while (latest.current) {
-      const list = latest.current;
-      latest.current = null;
-      try {
-        await save(list);
-      } catch {
+      while (latest.current) {
+        const list = latest.current;
         latest.current = null;
-        setError("Couldn't save the change. It has been undone.");
+        try {
+          await save(list);
+        } catch {
+          latest.current = null;
+          setError("Couldn't save the change. It has been undone.");
+        }
       }
+      await Promise.resolve(onSaved()).catch(() => {});
     }
-    await Promise.resolve(onSaved()).catch(() => {});
     setUnsaved(null);
     saving.current = false;
   };

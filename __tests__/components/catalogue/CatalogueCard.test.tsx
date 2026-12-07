@@ -145,6 +145,30 @@ describe("CatalogueCard columns", () => {
     });
   });
 
+  it("still saves a change made while the category reloads after a save", async () => {
+    const server = holdResponses();
+    let reloaded = () => {};
+    const onChange = vi.fn(() => new Promise<void>((resolve) => (reloaded = resolve)));
+    show({ onChange });
+
+    await userEvent.click(screen.getByRole("button", { name: "Remove Length column" }));
+    server.answer(200);
+    await waitFor(() => expect(onChange).toHaveBeenCalledTimes(1));
+    await userEvent.selectOptions(screen.getByRole("combobox", { name: "Add column" }), "Name");
+    reloaded();
+
+    await waitFor(() => expect(server.count()).toBe(1));
+    server.answer(200);
+    await waitFor(() => expect(onChange).toHaveBeenCalledTimes(2));
+    reloaded();
+    expect(sent("/api/categories/screws/catalogue-columns").at(-1)).toEqual({
+      columns: [
+        { propertyId: null, productField: "MANUFACTURER_PART_NO" },
+        { propertyId: null, productField: "NAME" },
+      ],
+    });
+  });
+
   it("goes back to the saved columns and says so when a save fails", async () => {
     fetchMock.mockResolvedValue(new Response("{}", { status: 500 }));
     const onChange = vi.fn();

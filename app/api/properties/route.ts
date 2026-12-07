@@ -25,6 +25,7 @@ export async function GET(request: NextRequest) {
     }
 
     const properties = await prisma.property.findMany({
+      orderBy: [{ createdAt: "asc" }, { id: "asc" }],
       skip: (page - 1) * pageSize,
       take: pageSize,
       where: searchObject,

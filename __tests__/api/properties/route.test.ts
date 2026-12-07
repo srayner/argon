@@ -3,13 +3,13 @@
  */
 import { describe, it, expect, vi, beforeEach } from "vitest";
 import { NextRequest } from "next/server";
-import { POST } from "@/app/api/properties/route";
+import { GET, POST } from "@/app/api/properties/route";
 import prisma from "@/app/prisma";
 
 vi.mock("@/app/prisma", () => ({
   __esModule: true,
   default: {
-    property: { create: vi.fn() },
+    property: { create: vi.fn(), count: vi.fn(), findMany: vi.fn() },
     catalogueColumn: { create: vi.fn(), createMany: vi.fn() },
   },
 }));
@@ -36,5 +36,19 @@ describe("POST /api/properties", () => {
     });
     expect(prisma.catalogueColumn.create).not.toHaveBeenCalled();
     expect(prisma.catalogueColumn.createMany).not.toHaveBeenCalled();
+  });
+});
+
+describe("GET /api/properties", () => {
+  it("lists a category's properties in the order they were created", async () => {
+    vi.mocked(prisma.property.count).mockResolvedValue(1 as never);
+    vi.mocked(prisma.property.findMany).mockResolvedValue([] as never);
+
+    const res = await GET(new NextRequest("http://localhost/api/properties?categoryId=screws"));
+
+    expect(res.status).toBe(200);
+    expect(prisma.property.findMany).toHaveBeenCalledWith(
+      expect.objectContaining({ orderBy: [{ createdAt: "asc" }, { id: "asc" }] })
+    );
   });
 });

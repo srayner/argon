@@ -28,13 +28,16 @@ const Entries: React.FC<{ entries: ContentsEntry[] }> = ({ entries }) => (
 
 const CatalogueContentsPage: NextPage = () => {
   const [entries, setEntries] = useState<ContentsEntry[] | null>(null);
+  const [failed, setFailed] = useState(false);
 
   useEffect(() => {
     fetch("/api/catalogue")
-      .then((response) => response.json())
-      .then(setEntries);
+      .then((response) => (response.ok ? response.json() : Promise.reject()))
+      .then(setEntries)
+      .catch(() => setFailed(true));
   }, []);
 
+  if (failed) return <div>Couldn&apos;t load the catalogue.</div>;
   if (!entries) return <div>Loading...</div>;
 
   return (
