@@ -3,70 +3,52 @@
  */
 import { describe, it, expect, vi, beforeEach } from "vitest";
 import { NextRequest } from "next/server";
-import { POST } from "@/app/api/properties/route";
+import { GET, POST } from "@/app/api/properties/route";
 import prisma from "@/app/prisma";
 
 vi.mock("@/app/prisma", () => ({
   __esModule: true,
   default: {
-    property: {
-      aggregate: vi.fn(),
-      create: vi.fn(),
-    },
+    property: { create: vi.fn(), count: vi.fn(), findMany: vi.fn() },
+    catalogueColumn: { create: vi.fn(), createMany: vi.fn() },
   },
 }));
 
-const aggregate = vi.mocked(prisma.property.aggregate);
 const create = vi.mocked(prisma.property.create);
 
-const post = (body: unknown) =>
-  POST(
-    new NextRequest("http://localhost/api/properties", {
-      method: "POST",
-      body: JSON.stringify(body),
-    })
-  );
-
 beforeEach(() => {
-  aggregate.mockReset();
-  create.mockReset();
+  vi.clearAllMocks();
   create.mockImplementation((async ({ data }: { data: object }) => ({ id: "new", ...data })) as never);
 });
 
-// New properties go to the end of their category's order and are shown in the catalogue
 describe("POST /api/properties", () => {
-  it("adds a property after the category's last one", async () => {
-    aggregate.mockResolvedValue({ _max: { position: 6 } } as never);
-
-    const res = await post({ name: "Finish", type: "STRING", categoryId: "screws" });
+  it("creates the property without making it a catalogue column", async () => {
+    const res = await POST(
+      new NextRequest("http://localhost/api/properties", {
+        method: "POST",
+        body: JSON.stringify({ name: "Finish", type: "STRING", categoryId: "screws" }),
+      })
+    );
 
     expect(res.status).toBe(201);
-    expect(aggregate).toHaveBeenCalledWith({
-      where: { categoryId: "screws" },
-      _max: { position: true },
+    expect(create).toHaveBeenCalledWith({
+      data: { name: "Finish", type: "STRING", categoryId: "screws" },
     });
-    expect(await res.json()).toMatchObject({ name: "Finish", position: 7, showInCatalogue: true });
+    expect(prisma.catalogueColumn.create).not.toHaveBeenCalled();
+    expect(prisma.catalogueColumn.createMany).not.toHaveBeenCalled();
   });
+});
 
-  it("gives the first property in a category position 0", async () => {
-    aggregate.mockResolvedValue({ _max: { position: null } } as never);
+describe("GET /api/properties", () => {
+  it("lists a category's properties in the order they were created", async () => {
+    vi.mocked(prisma.property.count).mockResolvedValue(1 as never);
+    vi.mocked(prisma.property.findMany).mockResolvedValue([] as never);
 
-    const res = await post({ name: "Pitch", type: "NUMERIC", categoryId: "connectors" });
+    const res = await GET(new NextRequest("http://localhost/api/properties?categoryId=screws"));
 
-    expect(await res.json()).toMatchObject({ position: 0, showInCatalogue: true });
-  });
-
-  it("ignores a position or visibility sent by the client", async () => {
-    aggregate.mockResolvedValue({ _max: { position: 2 } } as never);
-
-    const res = await post({
-      name: "Pitch",
-      type: "NUMERIC",
-      categoryId: "connectors",
-      position: 0,
-      showInCatalogue: false,
-    });
-
-    expect(await res.json()).toMatchObject({ position: 3, showInCatalogue: true });
+    expect(res.status).toBe(200);
+    expect(prisma.property.findMany).toHaveBeenCalledWith(
+      expect.objectContaining({ orderBy: [{ createdAt: "asc" }, { id: "asc" }] })
+    );
   });
 });

@@ -8,7 +8,7 @@ export default function DashboardLayout({ children }) {
   const [isSidebarOpen, setSidebarOpen] = useState(false);
 
   return (
-    <div className="text-base/6 h-screen flex bg-backgroundColor">
+    <div className="text-base/6 min-h-screen flex bg-backgroundColor">
       {/* Overlay */}
       <div
         className={`fixed inset-0 bg-black/50 z-[9999] md:hidden transition-opacity duration-300 ease-in-out ${
@@ -26,7 +26,7 @@ export default function DashboardLayout({ children }) {
         ? "translate-x-0 opacity-100"
         : "-translate-x-full opacity-0"
     } 
-    absolute left-0 top-0 h-full md:relative md:translate-x-0 md:opacity-100 z-[10000]`}
+    absolute left-0 top-0 h-full md:h-auto md:relative md:translate-x-0 md:opacity-100 z-[10000]`}
       >
         <button
           className="absolute top-2 right-2 p-2 md:hidden"

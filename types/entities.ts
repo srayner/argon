@@ -8,7 +8,29 @@ export interface Category {
   parent: Category | null;
   children: Category[];
   properties: Property[];
+  catalogueColumns: CatalogueColumn[];
+  catalogueSortKeys: CatalogueSortKey[];
   image?: Image;
+}
+
+export type ProductField =
+  | "NAME"
+  | "MANUFACTURER"
+  | "MANUFACTURER_PART_NO"
+  | "SUPPLIER"
+  | "SUPPLIER_PART_NO";
+
+export type SortDirection = "ASC" | "DESC";
+
+export interface CatalogueRef {
+  propertyId: string | null;
+  productField: ProductField | null;
+}
+
+export type CatalogueColumn = CatalogueRef;
+
+export interface CatalogueSortKey extends CatalogueRef {
+  direction: SortDirection;
 }
 
 export interface Image {
@@ -62,8 +84,6 @@ export interface Property {
   type: PropertyType;
   units: string | null;
   unitPosition: UnitPosition;
-  position: number;
-  showInCatalogue: boolean;
   categoryId: string;
   createdAt: string;
   updatedAt: string;

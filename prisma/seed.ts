@@ -7,6 +7,8 @@ async function clearData() {
   // Models should be cleared in the correct order, dependencies first.
   const models: (keyof PrismaClient)[] = [
     "stock",
+    "catalogueSortKey",
+    "catalogueColumn",
     "propertyValue",
     "product",
     "property",
@@ -232,15 +234,17 @@ async function seedCategories(
     // Create properties for the category
     if (category.properties && category.properties.length > 0) {
       for (const [position, prop] of category.properties.entries()) {
-        await prisma.property.create({
+        const property = await prisma.property.create({
           data: {
             name: prop.name,
-            position,
             type: prop.type, // Using PropertyType enum
             units: prop.units || undefined,
             unitPosition: prop.unitPosition || undefined,
             categoryId: createdCategory.id, // Link property to category
           },
+        });
+        await prisma.catalogueColumn.create({
+          data: { categoryId: createdCategory.id, propertyId: property.id, position },
         });
         console.log(
           `Property '${prop.name}' created for category '${category.name}'`
@@ -416,6 +420,35 @@ async function seedProducts() {
 
     console.log(`Product '${product.name}' created`);
   }
+}
+
+async function seedPropertyValues() {
+  const values: [product: string, property: string, value: number | string][] = [
+    ["100 Ohm Resistor", "Resistance", 100],
+    ["220 Ohm Resistor", "Resistance", 220],
+    ["330 Ohm Resistor", "Resistance", 330],
+    ["470 Ohm Resistor", "Resistance", 470],
+    ["100 Ohm Resistor", "Power Rating", 0.25],
+    ["220 Ohm Resistor", "Power Rating", 0.25],
+    ["330 Ohm Resistor", "Power Rating", 0.5],
+    ["470 Ohm Resistor", "Power Rating", 0.25],
+  ];
+
+  for (const [productName, propertyName, value] of values) {
+    const product = await prisma.product.findFirstOrThrow({ where: { name: productName } });
+    const property = await prisma.property.findFirstOrThrow({
+      where: { name: propertyName, categoryId: product.categoryId! },
+    });
+    await prisma.propertyValue.create({
+      data: {
+        productId: product.id,
+        propertyId: property.id,
+        ...(typeof value === "number" ? { valueNumeric: value } : { valueString: value }),
+      },
+    });
+  }
+
+  console.log("Property values have been seeded!");
 }
 
 function findIdByName<T extends { id: string | number; name?: string | null }>(
@@ -598,6 +631,7 @@ async function main() {
   await seedLocations();
   await seedCategories(categoryHierarchy);
   await seedProducts();
+  await seedPropertyValues();
   await seedStock();
   await seedUsers();
 

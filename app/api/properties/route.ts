@@ -25,10 +25,10 @@ export async function GET(request: NextRequest) {
     }
 
     const properties = await prisma.property.findMany({
+      orderBy: [{ createdAt: "asc" }, { id: "asc" }],
       skip: (page - 1) * pageSize,
       take: pageSize,
       where: searchObject,
-      orderBy: [{ position: "asc" }, { createdAt: "asc" }, { id: "asc" }],
       include: {
         propertyValues: {
           select: {
@@ -89,14 +89,7 @@ export async function GET(request: NextRequest) {
 export async function POST(request: NextRequest) {
   try {
     const data = await request.json();
-    const last = await prisma.property.aggregate({
-      where: { categoryId: data.categoryId },
-      _max: { position: true },
-    });
-    const position = last._max.position === null ? 0 : last._max.position + 1;
-    const createdProperty = await prisma.property.create({
-      data: { ...data, position, showInCatalogue: true },
-    });
+    const createdProperty = await prisma.property.create({ data: data });
 
     return NextResponse.json(createdProperty, { status: 201 });
   } catch (error) {

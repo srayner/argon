@@ -11,6 +11,11 @@ const Menu: React.FC<InputProps> = ({ onSelect }) => {
   const currentPage = usePathname();
   const menuItems = [
     {
+      caption: "Catalogue",
+      url: "/dashboard/catalogue",
+      e2e: "catalogue-link",
+    },
+    {
       caption: "Categories",
       url: "/dashboard/categories",
       e2e: "categories-link",

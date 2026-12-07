@@ -35,7 +35,7 @@ const ChildCategoriesList: React.FC<ChildCategoriesListProps> = ({
 
       <CardBody>
         {categories.length > 0 ? (
-          <SimpleDataGrid rowData={categories} columnDefs={columnDefs} />
+          <SimpleDataGrid rowData={categories} columnDefs={columnDefs} autoHeight />
         ) : (
           <div className="flex items-center justify-center h-full">
             <p className="text-center">
