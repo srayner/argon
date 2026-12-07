@@ -98,8 +98,8 @@ const CategoryDetailPage: NextPage<CategoryDetailPageProps> = props => {
         </Button>
       </Header>
 
-      <div className="grid grid-cols-2 gap-5">
-        <div className="col-span-2">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div className="md:col-span-2">
           <DetailViewCard
             image={category.image}
             onImageChange={handleImageChange}
@@ -118,6 +118,7 @@ const CategoryDetailPage: NextPage<CategoryDetailPageProps> = props => {
         <PropertiesList
           properties={category.properties}
           onAddClicked={() => setIsPropertyModalVisible(true)}
+          onChange={fetchCategory}
         />
         <ChildCategoriesList categories={category.children} />
       </div>

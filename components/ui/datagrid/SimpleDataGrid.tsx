@@ -24,6 +24,8 @@ const SimpleDataGrid: React.FC<SimpleDataGridProps> = ({
     []
   );
 
+  const defaultColDef = useMemo(() => ({ flex: 1, minWidth: 100 }), []);
+
   return (
     <div className="ag-theme-quartz customGrid" style={{ height: 519 }}>
       <AgGridReact
@@ -31,6 +33,8 @@ const SimpleDataGrid: React.FC<SimpleDataGridProps> = ({
         rowHeight={rowHeight}
         columnDefs={columnDefs}
         components={components}
+        defaultColDef={defaultColDef}
+        getRowId={(params) => String(params.data.id)}
         suppressColumnVirtualisation={true}
       />
     </div>

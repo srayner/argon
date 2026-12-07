@@ -45,13 +45,15 @@ export function canProveSorting(values: string[]): boolean {
 
 export async function getColumnValues(grid: Page | Locator, columnId: string): Promise<string[]> {
   const rows = await grid
-    .locator(".ag-center-cols-container .ag-row")
+    .locator(".ag-row")
     .evaluateAll(
       (elements, id) =>
-        elements.map((row) => ({
-          index: Number(row.getAttribute("row-index")),
-          text: row.querySelector<HTMLElement>(`[col-id="${id}"]`)?.innerText ?? "",
-        })),
+        elements
+          .filter((row) => row.querySelector(`[col-id="${id}"]`))
+          .map((row) => ({
+            index: Number(row.getAttribute("row-index")),
+            text: row.querySelector<HTMLElement>(`[col-id="${id}"]`)!.innerText,
+          })),
       columnId
     );
 

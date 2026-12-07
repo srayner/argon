@@ -15,6 +15,9 @@ export default defineConfig({
     },
     react(),
   ],
+  css: {
+    postcss: { plugins: [] },
+  },
   resolve: {
     alias: { "@": path.resolve(import.meta.dirname) },
   },

@@ -100,6 +100,7 @@ const SearchPage: NextPage = () => {
     {
       field: "image",
       width: 150,
+      flex: 0,
       maxWidth: 150,
       sortable: false,
       cellRenderer: (params: ICellRendererParams) => {
