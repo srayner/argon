@@ -186,3 +186,8 @@ body,
 .compactGrid .ag-theme-quartz {
   --ag-cell-horizontal-padding: 8px;
 }
+
+.customGrid .ag-layout-auto-height .ag-center-cols-viewport,
+.customGrid .ag-layout-auto-height .ag-center-cols-container {
+  min-height: 42px;
+}

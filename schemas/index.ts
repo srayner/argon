@@ -7,3 +7,4 @@ export * from "./product";
 export * from "./property";
 export * from "./property-value";
 export * from "./stock";
+export * from "./catalogue";

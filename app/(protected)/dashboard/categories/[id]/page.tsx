@@ -9,6 +9,7 @@ import Header from "@/components/ui/header/Header";
 import ConfirmationModal from "@/components/ui/modal/ConfirmationModal";
 import ChildCategoriesList from "@/components/categories/ChildCategoriesList";
 import PropertiesList from "@/components/properties/PropertiesList";
+import CatalogueCard from "@/components/catalogue/CatalogueCard";
 import PropertyModal from "@/components/properties/PropertyAddModal";
 import { Category, Image } from "@/types/entities";
 import { DetailViewCard, FieldRow } from "@/components/ui/card/DetailViewCard";
@@ -92,6 +93,9 @@ const CategoryDetailPage: NextPage<CategoryDetailPageProps> = props => {
   return (
     <>
       <Header caption={category.name}>
+        <Link href={`/dashboard/catalogue/${categoryId}`} className="text-sm self-center mr-2">
+          View catalogue
+        </Link>
         <Button onClick={handleEditClick}>Edit</Button>
         <Button color="danger" onClick={handleDeleteClick}>
           Delete
@@ -99,7 +103,7 @@ const CategoryDetailPage: NextPage<CategoryDetailPageProps> = props => {
       </Header>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-        <div className="md:col-span-2">
+        <div className="min-w-0 flex">
           <DetailViewCard
             image={category.image}
             onImageChange={handleImageChange}
@@ -115,12 +119,21 @@ const CategoryDetailPage: NextPage<CategoryDetailPageProps> = props => {
             )}
           </DetailViewCard>
         </div>
+        <ChildCategoriesList categories={category.children} />
         <PropertiesList
           properties={category.properties}
           onAddClicked={() => setIsPropertyModalVisible(true)}
           onChange={fetchCategory}
         />
-        <ChildCategoriesList categories={category.children} />
+        <div className="min-w-0 flex">
+          <CatalogueCard
+            categoryId={categoryId}
+            properties={category.properties}
+            columns={category.catalogueColumns}
+            sortKeys={category.catalogueSortKeys}
+            onChange={fetchCategory}
+          />
+        </div>
       </div>
 
       <PropertyModal

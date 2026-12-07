@@ -81,6 +81,8 @@ model Category {
   fullPath           String?        @db.VarChar(341)
   products           Product[]
   properties         Property[]
+  catalogueColumns   CatalogueColumn[]
+  catalogueSortKeys  CatalogueSortKey[]
   image              Image?         @relation(fields: [imageId], references: [id])
   imageId            Int?
   
@@ -151,16 +153,56 @@ model Property {
   type               PropertyType
   units              String?
   unitPosition       UnitPosition   @default(SUFFIX)
-  position           Int            @default(0)
-  showInCatalogue    Boolean        @default(true)
   categoryId         String
   category           Category       @relation(fields: [categoryId], references: [id])
   propertyValues     PropertyValue[]
+  catalogueColumns   CatalogueColumn[]
+  catalogueSortKeys  CatalogueSortKey[]
 
   createdAt          DateTime       @default(now())
   updatedAt          DateTime?      @updatedAt
+}
 
-  @@index([categoryId, position])
+enum ProductField {
+  NAME
+  MANUFACTURER
+  MANUFACTURER_PART_NO
+  SUPPLIER
+  SUPPLIER_PART_NO
+}
+
+enum SortDirection {
+  ASC
+  DESC
+}
+
+model CatalogueColumn {
+  id                 String         @id @default(cuid())
+  categoryId         String
+  category           Category       @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+  position           Int
+  propertyId         String?
+  property           Property?      @relation(fields: [propertyId], references: [id], onDelete: Cascade)
+  productField       ProductField?
+
+  @@unique([categoryId, position])
+  @@unique([categoryId, propertyId])
+  @@unique([categoryId, productField])
+}
+
+model CatalogueSortKey {
+  id                 String         @id @default(cuid())
+  categoryId         String
+  category           Category       @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+  position           Int
+  direction          SortDirection  @default(ASC)
+  propertyId         String?
+  property           Property?      @relation(fields: [propertyId], references: [id], onDelete: Cascade)
+  productField       ProductField?
+
+  @@unique([categoryId, position])
+  @@unique([categoryId, propertyId])
+  @@unique([categoryId, productField])
 }
 
 model PropertyValue {
